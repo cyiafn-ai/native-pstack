@@ -1,0 +1,20 @@
+{
+  "name": "pstack",
+  "version": "0.15.51",
+  "description": "Harness-neutral pstack: rigorous engineering playbooks, multi-model arena/interrogate/swarm workflows, 24 principles, and verification tooling.",
+  "author": {
+    "name": "Lauren Tan"
+  },
+  "homepage": "https://github.com/cyiafn-ai/native-pstack",
+  "repository": "https://github.com/cyiafn-ai/native-pstack",
+  "license": "MIT",
+  "keywords": [
+    "pstack",
+    "poteto-mode",
+    "workflow",
+    "principles",
+    "agent-style",
+    "subagents",
+    "unslop"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "pstack",
+  "version": "0.15.51",
+  "description": "Harness-neutral pstack: if you want to go fast, go deep first. Rigorous engineering playbooks, multi-model arena/interrogate/swarm workflows, 24 principles, and verification tooling.",
+  "author": {
+    "name": "Lauren Tan"
+  },
+  "homepage": "https://github.com/cyiafn-ai/native-pstack",
+  "repository": "https://github.com/cyiafn-ai/native-pstack",
+  "license": "MIT",
+  "skills": "./skills/",
+  "agents": "./agents/",
+  "keywords": [
+    "pstack",
+    "poteto-mode",
+    "workflow",
+    "principles",
+    "agent-style",
+    "subagents",
+    "unslop"
+  ]
+}

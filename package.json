@@ -1,0 +1,45 @@
+{
+  "name": "native-pstack",
+  "version": "1.0.0",
+  "description": "Harness-neutral distribution of pstack and team-kit (ported from cursor/plugins) for Claude Code, Antigravity, Codex, pi.dev, T3 Code, Cursor, and any Agent Skills harness.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cyiafn-ai/native-pstack.git"
+  },
+  "bin": {
+    "native-pstack": "./scripts/install.mjs"
+  },
+  "keywords": [
+    "pi-package",
+    "agent-skills",
+    "pstack",
+    "team-kit",
+    "claude-code",
+    "antigravity",
+    "codex",
+    "pi",
+    "t3-code",
+    "cursor"
+  ],
+  "pi": {
+    "skills": [
+      "./pstack/skills",
+      "./team-kit/skills"
+    ],
+    "prompts": [
+      "./harnesses/pi/prompts"
+    ]
+  },
+  "scripts": {
+    "sync": "node scripts/sync.mjs",
+    "sync:check": "node scripts/sync.mjs --check",
+    "validate": "node scripts/validate.mjs",
+    "install:skills": "node scripts/install.mjs",
+    "test": "node scripts/sync.mjs --check && node scripts/validate.mjs && node --test scripts/test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

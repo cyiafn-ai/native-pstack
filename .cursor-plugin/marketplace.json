@@ -1,0 +1,19 @@
+{
+  "name": "native-pstack",
+  "owner": {
+    "name": "native-pstack",
+    "url": "https://github.com/cyiafn-ai/native-pstack"
+  },
+  "plugins": [
+    {
+      "name": "pstack",
+      "source": "./pstack",
+      "description": "Harness-neutral pstack: rigorous engineering playbooks, multi-model arena/interrogate/swarm workflows, 24 principles, and verification tooling."
+    },
+    {
+      "name": "team-kit",
+      "source": "./team-kit",
+      "description": "Harness-neutral team-kit (ported from cursor-team-kit): CI loops, PR review, deslop, control-ui/control-cli harnesses, and code-quality agents."
+    }
+  ]
+}

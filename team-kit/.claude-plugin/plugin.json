@@ -1,0 +1,20 @@
+{
+  "name": "team-kit",
+  "version": "1.2.0",
+  "description": "Harness-neutral engineering team workflows (ported from cursor-team-kit) for CI, code review, shipping, control-cli, control-ui, verify-this, test reliability, deslop, and work summaries.",
+  "author": {
+    "name": "Eric Zakariasson"
+  },
+  "homepage": "https://github.com/cyiafn-ai/native-pstack",
+  "repository": "https://github.com/cyiafn-ai/native-pstack",
+  "license": "MIT",
+  "keywords": [
+    "team-kit",
+    "ci",
+    "code-review",
+    "shipping",
+    "testing",
+    "verification",
+    "deslop"
+  ]
+}
