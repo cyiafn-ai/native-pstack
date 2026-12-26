@@ -9,8 +9,6 @@
   "homepage": "https://github.com/cyiafn-ai/native-pstack",
   "repository": "https://github.com/cyiafn-ai/native-pstack",
   "license": "MIT",
-  "skills": "./skills/",
-  "agents": "./agents/",
   "keywords": [
     "pstack",
     "poteto-mode",

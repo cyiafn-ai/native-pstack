@@ -30,7 +30,7 @@ Read this file once per session when running inside **T3 Code** (whether your cu
 
 | Concept | T3 Code Path |
 | --- | --- |
-| Global canonical skills & agents | `~/.t3/skills/<name>/SKILL.md`, `~/.t3/agents/<name>.md` (plus each enabled underlying provider's global directory: `~/.gemini/config/plugins/` for Antigravity, `~/.claude/` for Claude Code, `~/.codex/` for Codex, `~/.pi/agent/` for Pi) |
+| Global canonical skills & agents | `~/.t3/skills/<name>/SKILL.md`, `~/.t3/agents/<name>.md` (plus each enabled underlying provider's global directory: `~/.t3/userdata/providers/antigravity/<hash>/config/plugins/` for T3-hosted Antigravity, `~/.claude/` for Claude Code, `~/.codex/` for Codex, `~/.pi/agent/` for Pi) |
 | Project skills & rules | `.agents/skills/<name>/SKILL.md`, `.agents/rules/*.md`, `AGENTS.md` |
 | Thread history / recall | Use `t3_thread_list` and `t3_thread_read` (via `tool_search` / `tool_call`) scoped to the current project rather than reading raw transcript files directly. |
 

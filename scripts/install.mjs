@@ -148,6 +148,19 @@ function listCursorRules(packs) {
     .map((file) => ({ name: file, src: join(dir, file) }));
 }
 
+function findT3AntigravityPluginDirs(baseDir) {
+  const providersDir = join(baseDir, ".t3", "userdata", "providers", "antigravity");
+  if (!existsSync(providersDir)) return [];
+  const results = [];
+  for (const entry of readdirSync(providersDir)) {
+    const configDir = join(providersDir, entry, "config");
+    if (existsSync(configDir)) {
+      results.push(join(configDir, "plugins"));
+    }
+  }
+  return results.sort();
+}
+
 function buildPlan(harness, scope, packs, baseDir) {
   /** @type {Array<{ src: string, dst: string, kind: "dir" | "file" }>} */
   const items = [];
@@ -164,6 +177,17 @@ function buildPlan(harness, scope, packs, baseDir) {
         dst: join(pluginsRoot, pkg),
         kind: "dir",
       });
+    }
+    if (scope === "user") {
+      for (const t3PluginsDir of findT3AntigravityPluginDirs(baseDir)) {
+        for (const pkg of packs) {
+          items.push({
+            src: join(ROOT, pkg),
+            dst: join(t3PluginsDir, pkg),
+            kind: "dir",
+          });
+        }
+      }
     }
     return {
       harness,
@@ -250,6 +274,19 @@ function buildPlan(harness, scope, packs, baseDir) {
     dst: join(rulesDir, `native-pstack-adapter-${adapterFile}`),
     kind: "file",
   });
+
+  // T3 Code hosts Antigravity in isolated provider dirs under ~/.t3/userdata/providers/antigravity/<hash>/config/plugins/.
+  if (harness === "t3-code" && scope === "user") {
+    for (const t3PluginsDir of findT3AntigravityPluginDirs(baseDir)) {
+      for (const pkg of packs) {
+        items.push({
+          src: join(ROOT, pkg),
+          dst: join(t3PluginsDir, pkg),
+          kind: "dir",
+        });
+      }
+    }
+  }
 
   return {
     harness,

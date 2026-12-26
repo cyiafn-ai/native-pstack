@@ -175,3 +175,41 @@ test("copy mode installs standalone files cleanly", () => {
     rmSync(tmp, { recursive: true, force: true });
   }
 });
+
+test("t3-code installs into isolated T3 Antigravity provider plugin directories", () => {
+  const tmp = mkdtempSync(join(tmpdir(), "native-pstack-t3-ag-"));
+  try {
+    const agConfig = join(tmp, ".t3", "userdata", "providers", "antigravity", "abc123", "config");
+    execFileSync("mkdir", ["-p", agConfig]);
+    runNode(INSTALL, [
+      "--harness",
+      "t3-code",
+      "--scope",
+      "user",
+      "--pack",
+      "all",
+      "--mode",
+      "symlink",
+      "--target-dir",
+      tmp,
+    ]);
+    assert.ok(existsSync(join(agConfig, "plugins/pstack/plugin.json")));
+    assert.ok(existsSync(join(agConfig, "plugins/team-kit/plugin.json")));
+
+    runNode(INSTALL, [
+      "--harness",
+      "t3-code",
+      "--scope",
+      "user",
+      "--pack",
+      "all",
+      "--uninstall",
+      "--target-dir",
+      tmp,
+    ]);
+    assert.ok(!existsSync(join(agConfig, "plugins/pstack/plugin.json")));
+    assert.ok(!existsSync(join(agConfig, "plugins/team-kit/plugin.json")));
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+});

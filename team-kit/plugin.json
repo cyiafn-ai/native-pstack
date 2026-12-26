@@ -9,9 +9,6 @@
   "homepage": "https://github.com/cyiafn-ai/native-pstack",
   "repository": "https://github.com/cyiafn-ai/native-pstack",
   "license": "MIT",
-  "skills": "./skills/",
-  "agents": "./agents/",
-  "rules": "./rules/",
   "keywords": [
     "team-kit",
     "ci",
